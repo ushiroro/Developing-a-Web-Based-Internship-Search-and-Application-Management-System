@@ -49,7 +49,7 @@
   r.onload=()=>{
    const ok=Store.setResume(me.id,{name:file.name,type:file.type,size:file.size,data:r.result,uploaded:Store.today()});
    input.value='';
-   if(ok){renderResume();UI.toast('Resume uploaded.')}else err.textContent='Browser storage is full. Remove other data and try again.';
+   if(ok){renderResume();UI.toast('Resume uploaded.')}else err.textContent='The resume could not be saved.';
   };
   r.onerror=()=>err.textContent='Could not read the file.';
   r.readAsDataURL(file);

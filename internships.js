@@ -79,7 +79,7 @@
   e.preventDefault();
   if(!UI.validate(form))return;
   if(Store.hasApplied(me.id,current.id)||!Store.job(current.id))return;
-  Store.addApp({jobId:current.id,studentId:me.id,note:$('#aWhy').value.trim(),jobTitle:current.title,companyId:current.companyId,companyName:company(current.companyId).name});
+  if(!Store.addApp({jobId:current.id,studentId:me.id,note:$('#aWhy').value.trim(),jobTitle:current.title,companyId:current.companyId,companyName:company(current.companyId).name}))return;
   UI.closeModal(modal);render();
   UI.toast('Application for '+current.title+' submitted successfully!');
  });
