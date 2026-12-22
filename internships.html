@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Search and filter internships by field, location, allowance and duration">
+<title>Internships | InternLink</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231d4ed8%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-family=%27Arial%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23f59e0b%27%3EI%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav aria-label="Main navigation">
+<a class="logo" href="index.html">Intern<span>Link</span></a>
+<button id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+<ul id="navList"></ul></nav></header>
+<main>
+<h2>Browse Internships</h2>
+<div class="filters">
+<input type="search" id="search" placeholder="Search title, company or keyword..." aria-label="Search">
+<select id="fField" aria-label="Field"></select>
+<select id="fLoc" aria-label="Location"></select>
+<select id="fAllow" aria-label="Minimum allowance"></select>
+<select id="fDur" aria-label="Duration"></select>
+<select id="fSort" aria-label="Sort by"></select>
+</div>
+<p><span id="count" class="meta"></span> <button class="btn ghost small" id="reset" type="button">Reset filters</button></p>
+<section id="list" class="grid" aria-live="polite"></section>
+</main>
+
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="box lg">
+<h2 id="dTitle">Internship</h2>
+<div id="dBody"></div>
+<div class="form-actions"><span id="dAction"></span><button class="btn ghost" type="button" data-close>Close</button></div>
+</div></div>
+
+<div class="modal" id="applyModal" role="dialog" aria-modal="true" aria-labelledby="aTitle"><div class="box">
+<h2 id="aTitle">Apply</h2>
+<p class="meta" id="aSub"></p>
+<div id="aMsg" class="msg" role="alert"></div>
+<form id="applyForm" novalidate>
+<div class="field"><label for="aName">Full name</label><input id="aName" readonly></div>
+<div class="field"><label for="aEmail">Email</label><input id="aEmail" readonly></div>
+<div class="field"><label>Resume</label><div id="aResume"></div></div>
+<div class="field"><label for="aWhy">Why are you suitable? <small>(min 20 characters)</small></label><textarea id="aWhy" rows="4" data-rule="long"></textarea><div class="error"></div></div>
+<div class="form-actions"><button class="btn" type="submit">Submit Application</button><button class="btn ghost" type="button" data-close>Cancel</button></div>
+</form></div></div>
+
+<footer><p>&copy; 2026 InternLink &mdash; CCS20803 Web Programming Lab Report 1</p></footer>
+<script src="store.js"></script>
+<script src="ui.js"></script>
+<script src="internships.js"></script>
+</body>
+</html>

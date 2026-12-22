@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="InternLink - search internships, apply online and manage applications">
+<title>Register | InternLink</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231d4ed8%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-family=%27Arial%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23f59e0b%27%3EI%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav aria-label="Main navigation">
+<a class="logo" href="index.html">Intern<span>Link</span></a>
+<button id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+<ul id="navList"></ul></nav></header>
+<main>
+<div class="card narrow wide">
+<h2>Create an Account</h2>
+<div id="msg" class="msg" role="alert"></div>
+<form id="regForm" novalidate>
+<fieldset style="border:0"><legend style="font-weight:600">I am registering as</legend>
+<div class="choice"><label><input type="radio" name="role" value="student" checked> Student</label><label><input type="radio" name="role" value="company"> Company</label></div></fieldset>
+<div class="form-grid">
+<div class="field full only-student"><label for="sName">Full name</label><input id="sName" autocomplete="name" data-rule="text"><div class="error"></div></div>
+<div class="field only-student"><label for="sUni">University / college</label><input id="sUni" data-rule="text"><div class="error"></div></div>
+<div class="field only-student"><label for="sCourse">Course</label><input id="sCourse" data-rule="text"><div class="error"></div></div>
+<div class="field full only-company" hidden><label for="cName">Company name</label><input id="cName" autocomplete="organization" data-rule="text"><div class="error"></div></div>
+<div class="field only-company" hidden><label for="cContact">Contact person</label><input id="cContact" data-rule="text"><div class="error"></div></div>
+<div class="field only-company" hidden><label for="cIndustry">Industry</label><select id="cIndustry" data-rule="text"></select><div class="error"></div></div>
+<div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" data-rule="email"><div class="error"></div></div>
+<div class="field"><label for="phone">Phone</label><input id="phone" type="tel" placeholder="e.g. 012-3456789" data-rule="phone"><div class="error"></div></div>
+<div class="field"><label for="pw">Password <small>(min 8, letters + numbers)</small></label><input id="pw" type="password" autocomplete="new-password" data-rule="password"><div class="error"></div></div>
+<div class="field"><label for="pw2">Confirm password</label><input id="pw2" type="password" autocomplete="new-password" data-rule="match" data-match="#pw"><div class="error"></div></div>
+</div>
+<div class="form-actions"><button class="btn" type="submit">Register</button></div>
+</form>
+<p class="meta" style="margin-top:1rem">Already registered? <a href="login.html">Login</a>.</p>
+</div>
+</main><footer><p>&copy; 2026 InternLink &mdash; CCS20803 Web Programming Lab Report 1</p></footer>
+<script src="store.js"></script>
+<script src="ui.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

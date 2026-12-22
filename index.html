@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="InternLink - search internships, apply online and manage applications">
+<title>Home | InternLink</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231d4ed8%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-family=%27Arial%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23f59e0b%27%3EI%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav aria-label="Main navigation">
+<a class="logo" href="index.html">Intern<span>Link</span></a>
+<button id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+<ul id="navList"></ul></nav></header>
+<section class="hero">
+<h1>Find Your Dream Internship</h1>
+<p>InternLink connects students with companies. Search internships, apply online and track every application in one place.</p>
+<form class="search-bar" id="quickSearch" role="search">
+<input type="text" id="q" placeholder="Search by job title or company..." aria-label="Search internships">
+<button class="btn alt" type="submit">Search</button></form>
+<div class="cta" id="cta"></div>
+</section>
+<main>
+<section class="grid" aria-label="Statistics">
+<div class="card stat"><b id="statJobs">0</b><span>Open Internships</span></div>
+<div class="card stat"><b id="statCompanies">0</b><span>Partner Companies</span></div>
+<div class="card stat"><b id="statStudents">0</b><span>Registered Students</span></div>
+</section>
+<h2 style="margin-top:2rem">How It Works</h2>
+<section class="grid">
+<article class="card"><h3>For Students</h3><p>Register, build your profile, upload your resume, search and filter internships, apply online and track your status: Pending, Shortlisted, Rejected or Accepted.</p></article>
+<article class="card"><h3>For Companies</h3><p>Register your company, post internship vacancies, review applicants and their resumes, and update every candidate&rsquo;s status.</p></article>
+<article class="card"><h3>For Administrators</h3><p>Monitor the platform with a statistics dashboard, manage users, listings and applications, and remove inappropriate or expired postings.</p></article>
+</section>
+</main><footer><p>&copy; 2026 InternLink &mdash; CCS20803 Web Programming Lab Report 1</p></footer>
+<script src="store.js"></script>
+<script src="ui.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

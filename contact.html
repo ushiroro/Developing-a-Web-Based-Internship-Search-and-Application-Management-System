@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="InternLink - search internships, apply online and manage applications">
+<title>Contact | InternLink</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231d4ed8%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-family=%27Arial%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23f59e0b%27%3EI%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav aria-label="Main navigation">
+<a class="logo" href="index.html">Intern<span>Link</span></a>
+<button id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+<ul id="navList"></ul></nav></header>
+<main class="two">
+<section>
+<h2>Contact Us</h2>
+<div id="cFeedback" class="msg" role="status"></div>
+<form id="contactForm" novalidate>
+<div class="field"><label for="cName">Name</label><input id="cName" data-rule="text"><div class="error"></div></div>
+<div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" data-rule="email"><div class="error"></div></div>
+<div class="field"><label for="cPhone">Phone</label><input id="cPhone" placeholder="e.g. 012-3456789" data-rule="phone"><div class="error"></div></div>
+<div class="field"><label for="cMsg">Message</label><textarea id="cMsg" rows="4" data-rule="long"></textarea><div class="error"></div></div>
+<div class="form-actions"><button class="btn" type="submit">Send Message</button></div>
+</form></section>
+<section>
+<h2>About InternLink</h2>
+<div class="card"><p>InternLink is a student-focused platform that connects undergraduates with companies offering internships. Our goal is to make searching, applying and tracking simple and transparent.</p>
+<p class="meta" style="margin-top:1rem">Email: support@internlink.example<br>Office hours: Mon&ndash;Fri, 9am&ndash;5pm</p></div>
+</section>
+</main><footer><p>&copy; 2026 InternLink &mdash; CCS20803 Web Programming Lab Report 1</p></footer>
+<script src="store.js"></script>
+<script src="ui.js"></script>
+<script src="contact.js"></script>
+</body>
+</html>

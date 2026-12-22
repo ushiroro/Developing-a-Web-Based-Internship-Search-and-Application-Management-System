@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Student dashboard: track applications and manage your profile and resume">
+<title>My Dashboard | InternLink</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231d4ed8%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-family=%27Arial%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23f59e0b%27%3EI%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav aria-label="Main navigation">
+<a class="logo" href="index.html">Intern<span>Link</span></a>
+<button id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+<ul id="navList"></ul></nav></header>
+<main id="app">
+<div class="page-head"><h2 id="welcome">Student Dashboard</h2><a class="btn alt" href="internships.html">Search internships</a></div>
+<div class="tabs" role="tablist" aria-label="Student sections">
+<button role="tab" data-tab="applications" id="t-applications" aria-controls="p-applications">My Applications</button>
+<button role="tab" data-tab="profile" id="t-profile" aria-controls="p-profile">My Profile &amp; Resume</button>
+</div>
+
+<section role="tabpanel" data-panel="applications" id="p-applications" aria-labelledby="t-applications">
+<div class="chips" id="chips"></div>
+<div class="toolbar"><label for="statusFilter" class="meta" style="margin:0">Filter by status</label><select id="statusFilter"></select></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Position</th><th>Company</th><th>Applied on</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="trackBody"></tbody></table></div>
+</section>
+
+<section role="tabpanel" data-panel="profile" id="p-profile" aria-labelledby="t-profile" hidden>
+<div class="two">
+<div class="card"><h3>Personal details</h3>
+<form id="profileForm" novalidate>
+<div class="form-grid">
+<div class="field full"><label for="pName">Full name</label><input id="pName" data-rule="text"><div class="error"></div></div>
+<div class="field"><label for="pEmail">Email</label><input id="pEmail" readonly></div>
+<div class="field"><label for="pPhone">Phone</label><input id="pPhone" data-rule="phone"><div class="error"></div></div>
+<div class="field full"><label for="pUni">University / college</label><input id="pUni" data-rule="text"><div class="error"></div></div>
+<div class="field"><label for="pCourse">Course</label><input id="pCourse" data-rule="text"><div class="error"></div></div>
+<div class="field"><label for="pYear">Year of study</label><select id="pYear" data-rule="text"></select><div class="error"></div></div>
+<div class="field"><label for="pField">Preferred field</label><select id="pField" data-rule="text"></select><div class="error"></div></div>
+<div class="field"><label for="pSkills">Skills <small>(comma separated)</small></label><input id="pSkills" data-rule="text" data-optional><div class="error"></div></div>
+<div class="field full"><label for="pAbout">About me</label><textarea id="pAbout" rows="4" data-rule="long" data-min="20" data-optional></textarea><div class="error"></div></div>
+</div>
+<div class="form-actions"><button class="btn" type="submit">Save profile</button></div>
+</form></div>
+<div class="card"><h3>Resume</h3>
+<p class="meta">PDF, DOC or DOCX, maximum 1 MB. Companies can view your resume only when you apply to them.</p>
+<div id="resumeBox" style="margin:.8rem 0"></div>
+<div class="field"><label for="resumeFile">Upload new resume</label><input id="resumeFile" type="file" accept=".pdf,.doc,.docx,application/pdf"><div class="error" id="resumeErr"></div></div>
+<div class="form-actions"><button class="btn danger" id="resumeDel" type="button">Remove resume</button></div>
+</div>
+</div>
+</section>
+</main>
+<footer><p>&copy; 2026 InternLink &mdash; CCS20803 Web Programming Lab Report 1</p></footer>
+<script src="store.js"></script>
+<script src="ui.js"></script>
+<script src="student.js"></script>
+</body>
+</html>

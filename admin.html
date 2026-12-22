@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Admin panel: statistics and management of students, companies, listings and applications">
+<title>Admin Panel | InternLink</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231d4ed8%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-family=%27Arial%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23f59e0b%27%3EI%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav aria-label="Main navigation">
+<a class="logo" href="index.html">Intern<span>Link</span></a>
+<button id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+<ul id="navList"></ul></nav></header>
+<main id="app">
+<div class="page-head"><h2>Admin Panel</h2></div>
+<div class="tabs" role="tablist" aria-label="Admin sections">
+<button role="tab" data-tab="dashboard" id="t-dashboard" aria-controls="p-dashboard">Dashboard</button>
+<button role="tab" data-tab="students" id="t-students" aria-controls="p-students">Students</button>
+<button role="tab" data-tab="companies" id="t-companies" aria-controls="p-companies">Companies</button>
+<button role="tab" data-tab="listings" id="t-listings" aria-controls="p-listings">Listings</button>
+<button role="tab" data-tab="applications" id="t-applications" aria-controls="p-applications">Applications</button>
+</div>
+
+<section role="tabpanel" data-panel="dashboard" id="p-dashboard" aria-labelledby="t-dashboard">
+<div class="grid tiles" id="stats"></div>
+<div class="two" style="margin-top:1.5rem">
+<div class="card"><h3>Applications by status</h3><div class="bars" id="barStatus" style="margin-top:.8rem"></div></div>
+<div class="card"><h3>Open listings by field</h3><div class="bars" id="barField" style="margin-top:.8rem"></div></div>
+</div>
+</section>
+
+<section role="tabpanel" data-panel="students" id="p-students" aria-labelledby="t-students" hidden>
+<div class="toolbar"><input class="grow" type="search" id="sSearch" placeholder="Search students by name, email or university" aria-label="Search students"></div>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>University</th><th>Applications</th><th>Resume</th><th>Account</th><th>Actions</th></tr></thead><tbody id="sBody"></tbody></table></div>
+</section>
+
+<section role="tabpanel" data-panel="companies" id="p-companies" aria-labelledby="t-companies" hidden>
+<div class="toolbar"><input class="grow" type="search" id="cSearch" placeholder="Search companies by name or email" aria-label="Search companies"></div>
+<div class="table-wrap"><table><thead><tr><th>Company</th><th>Industry / Location</th><th>Listings</th><th>Account</th><th>Actions</th></tr></thead><tbody id="cBody"></tbody></table></div>
+</section>
+
+<section role="tabpanel" data-panel="listings" id="p-listings" aria-labelledby="t-listings" hidden>
+<div class="toolbar"><select id="lFilter" aria-label="Filter listings"></select><span class="grow"></span><button class="btn alt" id="purge" type="button">Remove all expired</button></div>
+<div class="table-wrap"><table><thead><tr><th>Position</th><th>Company</th><th>Field / Location</th><th>Deadline</th><th>Applicants</th><th>Status</th><th>Actions</th></tr></thead><tbody id="lBody"></tbody></table></div>
+</section>
+
+<section role="tabpanel" data-panel="applications" id="p-applications" aria-labelledby="t-applications" hidden>
+<div class="toolbar"><select id="aFilter" aria-label="Filter by status"></select></div>
+<div class="table-wrap"><table><thead><tr><th>Student</th><th>Position</th><th>Company</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="aBody"></tbody></table></div>
+</section>
+</main>
+<footer><p>&copy; 2026 InternLink &mdash; CCS20803 Web Programming Lab Report 1</p></footer>
+<script src="store.js"></script>
+<script src="ui.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

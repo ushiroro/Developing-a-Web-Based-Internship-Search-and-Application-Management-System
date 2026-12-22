@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="InternLink - search internships, apply online and manage applications">
+<title>Login | InternLink</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231d4ed8%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-family=%27Arial%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23f59e0b%27%3EI%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav aria-label="Main navigation">
+<a class="logo" href="index.html">Intern<span>Link</span></a>
+<button id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+<ul id="navList"></ul></nav></header>
+<main>
+<div class="card narrow">
+<h2>Login</h2>
+<div id="msg" class="msg" role="alert"></div>
+<form id="loginForm" novalidate>
+<div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" data-rule="email"><div class="error"></div></div>
+<div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" data-rule="text"><div class="error"></div></div>
+<div class="form-actions"><button class="btn" type="submit">Login</button></div>
+</form>
+<p class="meta" style="margin-top:1rem">No account yet? <a href="register.html">Register as a student or company</a>.</p>
+<div class="demo-box"><b>Demo accounts</b> (click to fill the form)
+<div class="row-actions">
+<button class="btn ghost small" type="button" data-demo="aisyah@student.example|Student@123">Student</button>
+<button class="btn ghost small" type="button" data-demo="hr@technova.example|Company@123">Company</button>
+<button class="btn ghost small" type="button" data-demo="admin@internlink.my|Admin@123">Admin</button>
+</div></div>
+</div>
+</main><footer><p>&copy; 2026 InternLink &mdash; CCS20803 Web Programming Lab Report 1</p></footer>
+<script src="store.js"></script>
+<script src="ui.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

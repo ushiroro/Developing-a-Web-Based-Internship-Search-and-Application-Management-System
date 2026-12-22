@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Company dashboard: post vacancies, review applicants and update their status">
+<title>Company Dashboard | InternLink</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231d4ed8%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-family=%27Arial%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23f59e0b%27%3EI%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav aria-label="Main navigation">
+<a class="logo" href="index.html">Intern<span>Link</span></a>
+<button id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+<ul id="navList"></ul></nav></header>
+<main id="app">
+<div class="page-head"><h2 id="welcome">Company Dashboard</h2><button class="btn alt" id="addJob" type="button">+ Add vacancy</button></div>
+<div class="chips" id="chips"></div>
+<div class="tabs" role="tablist" aria-label="Company sections">
+<button role="tab" data-tab="vacancies" id="t-vacancies" aria-controls="p-vacancies">My Vacancies</button>
+<button role="tab" data-tab="applicants" id="t-applicants" aria-controls="p-applicants">Applicants</button>
+<button role="tab" data-tab="profile" id="t-profile" aria-controls="p-profile">Company Profile</button>
+</div>
+
+<section role="tabpanel" data-panel="vacancies" id="p-vacancies" aria-labelledby="t-vacancies">
+<div class="table-wrap"><table>
+<thead><tr><th>Position</th><th>Field / Location</th><th>Allowance</th><th>Deadline</th><th>Applicants</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody id="jobBody"></tbody></table></div>
+</section>
+
+<section role="tabpanel" data-panel="applicants" id="p-applicants" aria-labelledby="t-applicants" hidden>
+<div class="toolbar">
+<select id="aJob" aria-label="Filter by vacancy"></select>
+<select id="aStatus" aria-label="Filter by status"></select>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Applicant</th><th>Vacancy</th><th>Applied on</th><th>Status</th><th>Update status</th><th>Details</th></tr></thead>
+<tbody id="appBody"></tbody></table></div>
+</section>
+
+<section role="tabpanel" data-panel="profile" id="p-profile" aria-labelledby="t-profile" hidden>
+<div class="card narrow wide" style="margin:0">
+<form id="coForm" novalidate>
+<div class="form-grid">
+<div class="field full"><label for="coName">Company name</label><input id="coName" data-rule="text"><div class="error"></div></div>
+<div class="field"><label for="coContact">Contact person</label><input id="coContact" data-rule="text"><div class="error"></div></div>
+<div class="field"><label for="coEmail">Email</label><input id="coEmail" readonly></div>
+<div class="field"><label for="coPhone">Phone</label><input id="coPhone" data-rule="phone"><div class="error"></div></div>
+<div class="field"><label for="coIndustry">Industry</label><select id="coIndustry" data-rule="text"></select><div class="error"></div></div>
+<div class="field"><label for="coLoc">Location</label><select id="coLoc" data-rule="text"></select><div class="error"></div></div>
+<div class="field"><label for="coWeb">Website</label><input id="coWeb" placeholder="https://" data-rule="url" data-optional><div class="error"></div></div>
+<div class="field full"><label for="coAbout">About the company</label><textarea id="coAbout" rows="4" data-rule="long" data-min="20" data-optional></textarea><div class="error"></div></div>
+</div>
+<div class="form-actions"><button class="btn" type="submit">Save profile</button></div>
+</form></div>
+</section>
+</main>
+
+<div class="modal" id="jobModal" role="dialog" aria-modal="true" aria-labelledby="jTitle"><div class="box lg">
+<h2 id="jTitle">Add vacancy</h2>
+<form id="jobForm" novalidate>
+<div class="form-grid">
+<div class="field full"><label for="jName">Position title</label><input id="jName" data-rule="text"><div class="error"></div></div>
+<div class="field"><label for="jField">Field</label><select id="jField" data-rule="text"></select><div class="error"></div></div>
+<div class="field"><label for="jLoc">Location</label><select id="jLoc" data-rule="text"></select><div class="error"></div></div>
+<div class="field"><label for="jAllow">Allowance (RM / month)</label><input id="jAllow" type="number" inputmode="numeric" data-rule="number" data-min="0" data-max="20000"><div class="error"></div></div>
+<div class="field"><label for="jDur">Duration (months)</label><input id="jDur" type="number" inputmode="numeric" data-rule="number" data-min="1" data-max="12"><div class="error"></div></div>
+<div class="field full"><label for="jDead">Application deadline</label><input id="jDead" type="date" data-rule="future"><div class="error"></div></div>
+<div class="field full"><label for="jDesc">Description <small>(min 30 characters)</small></label><textarea id="jDesc" rows="3" data-rule="long" data-min="30"></textarea><div class="error"></div></div>
+<div class="field full"><label for="jReq">Requirements</label><textarea id="jReq" rows="2" data-rule="text" data-optional></textarea><div class="error"></div></div>
+</div>
+<div class="form-actions"><button class="btn" type="submit">Save vacancy</button><button class="btn ghost" type="button" data-close>Cancel</button></div>
+</form></div></div>
+
+<div class="modal" id="viewModal" role="dialog" aria-modal="true" aria-labelledby="vTitle"><div class="box lg">
+<h2 id="vTitle">Applicant</h2><div id="vBody"></div>
+<div class="form-actions"><button class="btn ghost" type="button" data-close>Close</button></div>
+</div></div>
+
+<footer><p>&copy; 2026 InternLink &mdash; CCS20803 Web Programming Lab Report 1</p></footer>
+<script src="store.js"></script>
+<script src="ui.js"></script>
+<script src="company.js"></script>
+</body>
+</html>
